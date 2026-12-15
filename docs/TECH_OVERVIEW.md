@@ -2,7 +2,7 @@
 
 ## How to create a new block
 
-Blocks can be created by adding a `BlockDefinition` resource. The global blocks live in resource files under `addons/block_code/blocks/` and are organized in folders by category. You can edit these files in the Godot editor directly, by opening them from the Filesystem Dock. As any other Godot resource, they show up in the Inspector. You can use current ones as reference.
+FlowBlocks is the visual programming addon for Godot. Blocks can be created by adding a `BlockDefinition` resource. The global blocks live in resource files under `addons/block_code/blocks/` and are organized in folders by category. You can edit these files in the Godot editor directly, by opening them from the Filesystem Dock. As any other Godot resource, they show up in the Inspector. You can use current ones as reference.
 
 Currently, blocks for custom nodes can't be defined in the same way. They are instead defined programmatically in their GDScript by adding two functions: `func get_custom_class()` and `static func setup_custom_blocks()`. This is expected to be fixed in the future. See the "Simple" nodes provided by this plugin for reference. For example, `addons/block_code/simple_nodes/simple_character/simple_character.gd`.
 
@@ -10,7 +10,7 @@ You don't have to worry for adding blocks for properties setter, getter or "chan
 
 ## User Interface
 
-The plugin adds a new tab "Block Code" to the editor bottom dock. This contains the `MainPanel` control scene. Which has the following elements:
+The plugin adds a new tab "FlowBlocks" to the editor bottom dock. This contains the `MainPanel` control scene. Which has the following elements:
 	* The `Picker`: Contains the list of blocks organized in categories.
 	* The `BlockCanvas`: Is where placed blocks live. It edits the `BlockScriptSerialization` that generates the code.
 	* The `TitleBar`: Has a dropdown to switch the BlockCode being edited and other controls.

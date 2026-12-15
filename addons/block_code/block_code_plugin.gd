@@ -17,6 +17,7 @@ const BlockTranslationParserPlugin := preload("res://addons/block_code/translati
 var _tx_parser_plugin: BlockTranslationParserPlugin
 
 var editor_inspector: EditorInspector
+var _plugin_icon: Texture2D
 
 var _selected_block_code: BlockCode
 
@@ -195,8 +196,17 @@ static func list_block_code_nodes_for_node(node: Node, recursive: bool = false) 
 
 
 func _get_plugin_name():
-	return "Block Code"
+	return "FlowBlocks"
 
 
 func _get_plugin_icon():
+	if _plugin_icon == null:
+		var icon_path := "res://addons/block_code/icon.svg"
+		if FileAccess.file_exists(icon_path):
+			var svg_bytes := FileAccess.get_file_as_bytes(icon_path)
+			var image := Image.new()
+			if image.load_svg_from_buffer(svg_bytes, 0.125) == OK:
+				_plugin_icon = ImageTexture.create_from_image(image)
+	if _plugin_icon != null:
+		return _plugin_icon
 	return EditorInterface.get_editor_theme().get_icon("Node", "EditorIcons")

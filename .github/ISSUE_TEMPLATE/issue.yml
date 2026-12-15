@@ -1,5 +1,5 @@
 name: Report Issue
-description: Report an issue with using the Godot Block Coding plugin
+description: Report an issue with FlowBlocks
 body:
   - type: markdown
     attributes:
@@ -28,7 +28,7 @@ body:
   - type: input
     id: v
     attributes:
-      label: Block Coding Plugin Version
+      label: FlowBlocks Version
       description: What version of the plugin are you using? You can check in **Project** → **Project Settings** → **Plugins**.
       placeholder: v0.0.0
 

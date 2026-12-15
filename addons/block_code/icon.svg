@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">FlowBlocks</title>
+  <desc id="desc">A geometric letter F built from connected teal, blue, and violet blocks with two white connection nodes on a deep navy tile.</desc>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="#0F172A" stroke="#334155" stroke-width="8"/>
+  <rect x="120" y="112" width="104" height="288" rx="28" fill="#2DD4BF"/>
+  <rect x="248" y="112" width="152" height="104" rx="28" fill="#60A5FA"/>
+  <rect x="248" y="248" width="116" height="92" rx="24" fill="#A78BFA"/>
+  <circle cx="236" cy="164" r="16" fill="#F8FAFC"/>
+  <circle cx="236" cy="294" r="16" fill="#F8FAFC"/>
+</svg>

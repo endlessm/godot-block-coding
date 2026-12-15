@@ -1,177 +1,284 @@
-# Godot Block Coding Plugin
+<p align="center">
+  <img src="icon.svg" alt="FlowBlocks logo" width="128">
+</p>
 
-Experimental plugin by [Endless OS Foundation](https://endlessos.org) that introduces a high-level, block-based visual programming language as an educational tool.
+<h1 align="center">FlowBlocks</h1>
 
-[![Godot asset](https://img.shields.io/badge/Asset_Library-Block_Coding-blue?logo=godot-engine)](https://godotengine.org/asset-library/asset/3095)
-[![Latest release](https://img.shields.io/github/v/release/endlessm/godot-block-coding?label=Release&logo=github)](https://github.com/endlessm/godot-block-coding/releases)
+<p align="center">
+  <strong>Visual programming for Godot.</strong><br>
+  Build game logic with connected blocks, keep using GDScript, and combine both
+  workflows as coexistence development lands.
+</p>
 
-[![Youtube video](https://i.ibb.co/B2Y11n5/Bildschirmfoto-20241213-173815.png)](https://www.youtube.com/watch?v=WlUN7Zz0Djg)
+<p align="center">
+  <img src="https://img.shields.io/badge/Godot-4.4%20baseline-blue" alt="Godot 4.4 baseline">
+  <img src="https://img.shields.io/badge/Status-active%20development-orange" alt="Active development">
+  <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
+</p>
 
-## Background
+## What is FlowBlocks?
 
-Our aim is to reduce the learning curve faced by learners who are on the early part of their journey towards becoming game developers. Learners within our target audience understand game concepts, but have never used Godot (or any other game engine) before, and do not have programming experience. Ordinarily, such learners are faced with the challenge of learning their way around Godot's powerful, complex editor UI, combined with the additional challenge of learning to code for the first time as they navigate the ins and outs of GDScript.
+FlowBlocks is a visual programming addon for Godot. It adds a block editor to
+the Godot editor and converts block scripts into GDScript. You can build logic
+with connected blocks, inspect the generated GDScript, and still use ordinary
+GDScript and the rest of Godot normally.
 
-With this project, we aim to reduce the height of the mountain that such learners have to climb. Specifically, we aim to eliminate the requirement of learners having to simultaneously learn to code while building their first games. Instead of writing GDScript to implement games, this plugin enables learners use block coding. Tools like [Scratch](https://scratch.mit.edu/), [Blockly](https://developers.google.com/blockly), and [MakeCode](https://www.microsoft.com/en-us/makecode) have demonstrated that block coding can be much more accessible and intuitive to beginners than textual programming—we are bringing those concepts into Godot to help learners become familiar with some aspects of Godot itself while simplifying the creation of their first games.
+FlowBlocks is designed to make game logic more approachable. It is **not** a
+replacement for GDScript. Blocks cover common 2D game tasks, and handwritten
+GDScript remains the right choice for advanced logic and larger systems.
 
-In order to be learner-friendly, we implement blocks at a suitable level of abstraction. For example, we have blocks that allow the user to trivially connect keyboard and gamepad input to the movement of a particular game element, and to make the score show up on-screen. That abstraction does place limits on what can be achieved with this tool, while still allowing us to provide a gentler introduction to Godot for learners, such that they can get familiar with other aspects of the Godot Editor and learn programming concepts while creating basic games. We envision that learners would use block coding as a stepping stone and then later progress onto learning GDScript.
+FlowBlocks is an independently maintained fork of the original Godot Block
+Coding Plugin. See [Project origin and attribution](#project-origin-and-attribution)
+and [License](#license).
 
-That said, we are in no way opposed to having this project grow to be able to create more complex games, as long as it does not negatively affect the experience for early stage learners.
+## Three workflows
 
-See our [pedagogy and audience documentation](docs/PEDAGOGY.md) for more info.
+| Workflow | Status | What it means |
+|---|---|---|
+| **Visual-only** | Implemented | Build behavior with blocks. FlowBlocks generates GDScript and applies it to the target node at runtime. |
+| **Code-only** | Implemented | Write ordinary handwritten GDScript and ignore the block editor. Nodes without a `BlockCode` script are not changed. |
+| **Hybrid** | In development | Combine visual blocks with handwritten GDScript on the same node. Safe coexistence, generated files, and transactional save/apply are planned in Milestone 3. |
 
-## Getting Started
+### Visual-only
 
-1. Make sure you have Godot 4.3 or a newer version installed.
+Add a block script to a node, drag blocks from the picker, and run the scene.
+Block scripts are saved in the scene. FlowBlocks generates GDScript and applies
+it to the parent node when the scene runs. This workflow is demonstrated by
+the included Pong and spawner examples.
 
-2. Install the plugin through the Godot AssetLib searching for the name
-   Block Coding. You can also download it from the online [Asset
-   Library](https://godotengine.org/asset-library/asset/3095) and import
-   it through AssetLib. Alternatively, you can clone the git repository and
-   drag the `addons/block_code/` directory into your project's
-   `res://addons/` directory. *If you want to open the cloned repository
-   project, reload the project once after opening it for the first time
-   to resolve any errors. This is a Godot issue.*
+### Code-only
 
-3. Make sure to enable the plugin in **Project** → **Project Settings** → **Plugins**.
+FlowBlocks does not require you to use blocks. You can continue writing normal
+GDScript by hand. The plugin only acts on nodes that have a `BlockCode` script
+attached.
 
-You're ready to get started! You can continue reading our [user documentation](docs/USAGE.md).
+### Hybrid (in development)
 
-If you clone the plugin's git repository and open it in Godot, you will be presented with a block-built Pong game as an example.
+The long-term goal is to let handwritten GDScript and visual blocks work
+together safely: generated files under `res://generated/flowblocks/`, visual
+logic on top of handwritten scripts, confirmation before replacing manually
+edited generated files, and rollback on failure.
 
-## Current Status
+**Current limitation:** hybrid coexistence is not complete yet. Today, adding
+a block script to a parent node that already has a script replaces that script
+on the parent at runtime. Do not depend on handwritten and visual logic sharing
+one node until Milestone 3 is finished. See
+[`docs/MILESTONE_3_IMPLEMENTATION_PLAN.md`](https://github.com/llPsychoFish/godot-flowblocks/blob/dev/docs/MILESTONE_3_IMPLEMENTATION_PLAN.md).
 
-Basic games can be created with this early prototype, but there is plenty of work ahead.
+## Features
 
-We will now seek feedback from learners, educators and game makers, as well as revisit some of the technical architecture decisions. Open questions include:
-- Have we created a learner-friendy abstraction that is suitably aligned with Godot concepts?
-- What is the most appropriate way to attach block scripts to a project?
-- Should this be a plugin or an extension?
-- Should blocks generate GDScript or be dynamically executed?
+All features below are present in the current code unless marked otherwise.
 
-There is no language or data format stability implemented or expected in these early stages. If you upgrade the block coding plugin within an existing project, expect any existing block scripts to stop working and need reimplementing from scratch. For now, you probably want to avoid updating the plugin within your project if it's meeting your needs, or only doing that very sporadically. We will consider offering stability guarantees in future stages of development.
+### Visual block editor
 
-## Feedback & Discussion
+- **FlowBlocks** bottom panel in the Godot editor.
+- Categorized block picker with drag-and-drop snapping and canvas pan/zoom.
+- Multiple block scripts in one scene, switched by selecting nodes.
+- In-editor preview window for the generated GDScript.
+- Included examples: Pong, a scene spawner, and an in-game demo.
 
-Please join our [Discussion Board](https://github.com/endlessm/godot-block-coding/discussions) to provide feedback, share ideas, and ask questions about building your games with Block Coding.
+### Conditions, loops, and logic
 
-## Localization
+- `if`, `else if`, and `else` blocks.
+- `for` and `while` loops, plus `break` and `continue`.
+- Boolean logic (`and`, `or`, `not`) and comparison blocks.
+- `await` scene ready support.
 
-The plugin supports translations through Godot's [gettext][godot-gettext]
-support. We welcome contributions to make the plugin work better in your
-language! However, please note that translations in the Godot editor **will
-only work with Godot 4.4 or newer**.
+### Variables, values, and math
 
-The gettext PO files are located in the `addons/block_code/locale` directory.
-See the Godot [documentation][godot-gettext] for instructions on working with
-PO files. You can also join our project on [Transifex][transifex-project] to
-collaborate with others translating the Block Coding content.
+- Scene variables with typed getter and setter blocks.
+- `Vector2` and `Vector3` values and vector math.
+- Arithmetic, trigonometry, `pow`, and random range blocks.
+- Dynamic Inspector property getter, setter, and changer blocks for supported
+  node types.
 
-[godot-gettext]: https://docs.godotengine.org/en/stable/tutorials/i18n/localization_using_gettext.html
-[transifex-project]: https://explore.transifex.com/endless-os/godot-block-coding/
+### 2D movement, physics, and input
 
-For developers, a few things need to be done to keep the translatable strings
-up to date.
+- `CharacterBody2D` movement, `move_and_slide()`, and floor checks.
+- `RigidBody2D` physics position blocks.
+- Input action checks and mouse position.
+- **SimpleCharacter** node with top-down, platformer, and spaceship movement
+  using keyboard and gamepad input.
 
-* If files are added or removed, the list of translatable files needs to be
-  updated. This can be done by using the **Add** dialog in the [POT
-  Generation][pot-generation] tab. Or you can use the **Project → Tools →
-  Update BlockCode translated files** menu item in the editor. From the command
-  line, the POT file can be regenerated with the `scripts/update-pot-files.sh`
-  shell script.
+### Nodes, groups, methods, and signals
 
-* If translatable strings have changed, the POT file needs to be updated. This
-  can be done by using the **Generate POT** dialog in the [POT
-  Generation][pot-generation] tab. Or you can use the **Project → Tools →
-  Regenerate BlockCode POT file** menu item in the editor. From the command
-  line, the POT file can be regenerated with the `scripts/regenerate-pot.sh`
-  shell script.
+- Ready, process, and physics process lifecycle entries.
+- Define and call methods on nodes and groups.
+- Add, remove, and check node groups.
+- Signal entry blocks for `Area2D` and `RigidBody2D` collision events.
+- Node removal and queue-free blocks.
 
-* If the POT file has changed, the PO message files need to be updated. This
-  can be done using the gettext `msgmerge` tool with the
-  `scripts/merge-messages.sh` shell script.
+### Graphics, UI, audio, and spawning
 
-[pot-generation]: https://docs.godotengine.org/en/stable/tutorials/i18n/localization_using_gettext.html#automatic-generation-using-the-editor
+- `AnimationPlayer` play, stop, pause, and playing-state blocks.
+- Viewport width, height, and center value blocks.
+- `Label` text block.
+- `AudioStreamPlayer` load, play, stop, pause/continue, volume, and pitch blocks.
+- **SimpleScoring** and **SimpleEnding** helper nodes.
+- **SimpleSpawner** node for spawning scenes with period, limit, and limit
+  behavior controls.
+- `CPUParticles2D` finished signal block.
 
-Strings added in scene files or block definition resources will usually be
-extracted for localization and translated in the editor automatically. Strings
-in scripts need more consideration.
+### GDScript generation and extensibility
 
-* `Object`s or `Node`s that are not descendents of the Block Coding panel need
-  to have their translation domain set with the `set_block_translation_domain`
-  helper function. This should usually be done in the object's `_init` method
-  to make sure the translation domain is set before that object or any of its
-  descendents (which inherit the translation domain by default) try to use
-  localized strings.
+- Block scripts generate GDScript and are saved inside the scene.
+- Generated code can be viewed in the editor before running the scene.
+- Blocks are defined as editable `BlockDefinition` resources under
+  `addons/block_code/blocks/`.
+- Custom nodes can register their own blocks programmatically with
+  `get_custom_class()` and `setup_custom_blocks()`. See
+  [`docs/TECH_OVERVIEW.md`](https://github.com/llPsychoFish/godot-flowblocks/blob/dev/docs/TECH_OVERVIEW.md).
+- Block extension scripts can provide context-sensitive defaults.
+- Localization uses Godot gettext PO files in `addons/block_code/locale/`.
+  Editor translations require Godot 4.4 or newer.
 
-* Usually [`tr`][object-tr] and [`tr_n`][object-tr-n] (or [`atr`][node-atr] and
-  [`atr_n`][node-atr-n] for `Node`s) should be used to mark translatable
-  strings. These will eventually call the domain's
-  [`translate`][domain-translate] or
-  [`translate_plural`][domain-translate-plural] methods, but the `tr` methods
-  respect translation settings on the object instances. The only time the
-  `translate` methods should be called directly is within a static context when
-  an object instance isn't available.
+### Current limitations
 
-[object-tr]: https://docs.godotengine.org/en/stable/classes/class_object.html#class-object-method-tr
-[object-tr-n]: https://docs.godotengine.org/en/stable/classes/class_object.html#class-object-method-tr-n
-[node-atr]: https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-method-atr
-[node-atr-n]: https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-method-atr-n
-[domain-translate]: https://docs.godotengine.org/en/latest/classes/class_translationdomain.html#class-translationdomain-method-translate
-[domain-translate-plural]: https://docs.godotengine.org/en/latest/classes/class_translationdomain.html#class-translationdomain-method-translate-plural
+- Hybrid visual plus handwritten coexistence is not implemented yet.
+- Generated scripts are currently applied in memory at runtime. External
+  generated `.gd` files are planned in Milestone 3.
+- The block language and scene data format are experimental. Back up projects
+  before upgrading the plugin.
+- Some custom-node blocks are defined in GDScript rather than `.tres` resources.
+
+## Installation
+
+FlowBlocks requires **Godot 4.4 Stable** as its baseline. See
+[Compatibility](#compatibility).
+
+### Try the demo project
+
+1. Clone this repository:
+
+   ```shell
+   git clone https://github.com/llPsychoFish/godot-flowblocks.git
+   cd godot-flowblocks
+   ```
+
+2. Open `project.godot` in Godot 4.4 Stable.
+3. If the editor reports missing scripts or resources on first open, reload
+   the project once. This is a known Godot import behavior.
+4. Run the project. The included Pong scene opens as the main scene. Other
+   examples are under `addons/block_code/examples/`.
+
+### Install in your own Godot project
+
+1. Copy the `addons/block_code/` folder from this repository into your
+   project's `res://addons/` folder. Keep the folder name `block_code` for
+   compatibility.
+2. Open **Project → Project Settings → Plugins**.
+3. Enable **FlowBlocks**.
+
+The plugin itself has no extra runtime dependencies. The `addons/gut/` and
+`addons/plugin_refresher/` folders are development tools for this repository
+and are not required in your project.
+
+FlowBlocks is not currently distributed through the Godot Asset Library.
+Install it from this repository.
+
+## Quick start
+
+1. Open a scene and select the node you want to give behavior to.
+2. Open the **FlowBlocks** panel in the bottom editor dock.
+3. Click **Add Block Code**. This adds a `BlockCode` child node to the selected
+   node. The node name stays `BlockCode` for compatibility with existing
+   scenes and scripts.
+4. Drag blocks from the picker onto the canvas and snap them together.
+5. Select another node to edit its block script, or use the generated script
+   preview to inspect the result.
+6. Save the scene and run it. The `BlockCode` node applies the generated
+   script to its parent when the scene starts.
+
+For detailed usage instructions, see
+[`docs/USAGE.md`](https://github.com/llPsychoFish/godot-flowblocks/blob/dev/docs/USAGE.md).
+
+> **Warning:** do not attach a `BlockCode` script to a node with an existing
+> handwritten script yet. FlowBlocks currently replaces the parent script at
+> runtime. Hybrid coexistence is in development.
+
+## Compatibility
+
+| Environment | Status |
+|---|---|
+| **Godot 4.4 Stable on Linux** | Primary development baseline. Tested with the repository GUT suite and script coexistence prototypes. |
+| **Godot 4.6 Stable on Windows** | Secondary target. Not yet verified. |
+| Other Godot 4.x versions | Not verified. The project configuration targets Godot 4.4. |
+
+The editor translation support requires Godot 4.4 or newer. Issues on other
+versions are welcome, but support is not claimed until they are tested.
+
+## Development status and roadmap
+
+FlowBlocks is in active early development. The format and APIs may change.
+
+- **Done:** technical audit, architecture decisions, and script coexistence
+  prototypes. See
+  [`docs/MILESTONE_2_DECISIONS.md`](https://github.com/llPsychoFish/godot-flowblocks/blob/dev/docs/MILESTONE_2_DECISIONS.md)
+  and
+  [`TECHNICAL_AUDIT_REPORT.md`](https://github.com/llPsychoFish/godot-flowblocks/blob/dev/TECHNICAL_AUDIT_REPORT.md).
+- **In progress:** Milestone 3, script coexistence. Phase 3A covers generated
+  script identity and file ownership. Later phases cover inheritance
+  integration, lifecycle and signal handling, validation, transactional
+  save/apply, and exported-game checks.
+- **Planned:** safe hybrid workflows, external generated script files, and
+  release verification on Godot 4.6 Windows.
+
+The full technical plan is in
+[`docs/MILESTONE_3_IMPLEMENTATION_PLAN.md`](https://github.com/llPsychoFish/godot-flowblocks/blob/dev/docs/MILESTONE_3_IMPLEMENTATION_PLAN.md).
+Design background is in
+[`docs/PEDAGOGY.md`](https://github.com/llPsychoFish/godot-flowblocks/blob/dev/docs/PEDAGOGY.md)
+and
+[`docs/TECH_OVERVIEW.md`](https://github.com/llPsychoFish/godot-flowblocks/blob/dev/docs/TECH_OVERVIEW.md).
+
+## Project origin and attribution
+
+FlowBlocks is an independent fork and continued development of the **Godot
+Block Coding Plugin**, originally created by
+[Endless OS Foundation](https://endlessos.org). The original project is at
+[github.com/endlessm/godot-block-coding](https://github.com/endlessm/godot-block-coding).
+
+Upstream copyright and license notices remain in place. FlowBlocks is not
+affiliated with, sponsored by, or endorsed by Endless OS Foundation. FlowBlocks
+is also not an official Godot addon and is not affiliated with the Godot Engine
+project.
+
+## Contributing and feedback
+
+This project is small and evolving. Focused bug reports, documentation fixes,
+and improvements are welcome.
+
+- Report bugs and suggest features in the
+  [FlowBlocks issue tracker](https://github.com/llPsychoFish/godot-flowblocks/issues).
+- Include your Godot version, operating system, steps to reproduce, and any
+  relevant logs.
+- Follow the
+  [`CODE_OF_CONDUCT.md`](https://github.com/llPsychoFish/godot-flowblocks/blob/dev/CODE_OF_CONDUCT.md).
+- For larger changes, open an issue first so the approach can be discussed.
+
+Please use the FlowBlocks issue tracker for this fork. Do not send fork issues
+to the upstream project's tracker or discussion board.
+
+## License
+
+FlowBlocks is released under the **MIT License**. The original copyright notice
+for the Godot Block Coding Plugin is preserved:
+
+> Copyright (c) 2024 Endless OS Foundation
+
+See [`LICENSE`](https://github.com/llPsychoFish/godot-flowblocks/blob/dev/LICENSE)
+for the full text. The addon copy at
+[`addons/block_code/LICENSE`](https://github.com/llPsychoFish/godot-flowblocks/blob/dev/addons/block_code/LICENSE)
+is unchanged. Bundled development addons such as GUT and Plugin Refresher keep
+their own licenses.
 
 ## Development
 
-### pre-commit
+Development setup, pre-commit checks, GUT test commands, localization
+workflow, and development installation steps are documented in
+[`docs/DEVELOPMENT.md`](https://github.com/llPsychoFish/godot-flowblocks/blob/dev/docs/DEVELOPMENT.md).
 
-Please use [pre-commit](https://pre-commit.com/) to check for correct formatting and other issues before creating commits. To do this automatically, you can add it as a git hook:
+Quick test command:
 
 ```shell
-# If you don't have pre-commit already:
-pip install pre-commit
-
-# Setup git hook:
-pre-commit install
-```
-
-Now `pre-commit` will run automatically on `git commit`!
-
-### Testing
-
-This plugin uses the [Godot Unit Test](https://gut.readthedocs.io/en/latest/) (GUT) plugin for testing. In the editor, select the **GUT** tab in the bottom panel to open the test panel. Then select **Run All** to run the tests.
-
-Tests can also be run from the command line using the GUT command line script:
-
-```
 godot --path . --headless -s addons/gut/gut_cmdln.gd -gexit
 ```
-
-A few options are of note here:
-
-- `--path` instructs Godot to use the project in the current directory.
-- `--headless` instructs Godot to run without a display or sound.
-- `-s` instructs Godot to run the GUT command line script instead of
-  running the main scene. Due to a [bug in
-  GUT](https://github.com/bitwes/Gut/issues/667), the long form `--script`
-  cannot be used.
-- `-gexit` is an option for the GUT command line script that instructs GUT to
-  exit after the tests complete.
-
-There are several other GUT command line options for running specific tests.
-For example, `-gtest=path/to/test_script_1.gd,path/to/test_script_2.gd` can be
-used to run specific test scripts. A specific test function can be specified
-with `-gunit_test_name=test_to_run`.
-
-### Using the Development Version of the Plugin
-
-1. If your project already has the BlockCode plugin installed:
-    1. Ensure you have committed your project to Git, including the `addons/block_code` directory.
-       At this stage of development, **block code programs written for an older plugin version will
-       likely not work with a newer version of the plugin**, so it is essential that you take a
-       snapshot of your project before changing the plugin version.
-    2. Under *Project* → *Project Settings…* → *Plugins*, disable the BlockCode plugin
-    3. In the *FileSystem* sidebar, delete the `res://addons/block_code` directory
-2. Download
-   [a development snapshot](https://github.com/endlessm/godot-block-coding/archive/main.zip)
-3. Under *AssetLib*, click *Import…*, and browse to the `main.zip` file you just downloaded
-4. Check the *☑ Ignore assert root* option, and click *Install*
-5. Under *Project* → *Project Settings…* → *Plugins*, enable the BlockCode plugin
