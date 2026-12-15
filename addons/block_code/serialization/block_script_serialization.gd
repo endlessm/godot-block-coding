@@ -26,6 +26,9 @@ const SCENE_PER_TYPE = {
 @export var variables: Array[VariableDefinition]:
 	set = _set_variables
 @export var generated_script: String
+@export var generated_script_path: String = ""
+@export var generated_script_body_hash: String = ""
+@export var generated_base_script_path: String = ""
 @export var version: int
 
 var block_code_node: BlockCode
@@ -35,13 +38,32 @@ var _categories: Array[BlockCategory]
 
 
 func _init(
-	p_script_inherits: String = "", p_block_serialization_trees: Array[BlockSerializationTree] = [], p_variables: Array[VariableDefinition] = [], p_generated_script: String = "", p_version = 0
+	p_script_inherits: String = "", p_block_serialization_trees: Array[BlockSerializationTree] = [], p_variables: Array[VariableDefinition] = [], p_generated_script: String = "", p_version = 0, p_generated_script_path: String = "", p_generated_script_body_hash: String = "", p_generated_base_script_path: String = ""
 ):
 	script_inherits = p_script_inherits
 	block_serialization_trees = p_block_serialization_trees
 	generated_script = p_generated_script
 	variables = p_variables
 	version = p_version
+	generated_script_path = p_generated_script_path
+	generated_script_body_hash = p_generated_script_body_hash
+	generated_base_script_path = p_generated_base_script_path
+
+
+func has_external_generated_script() -> bool:
+	return not generated_script_path.is_empty()
+
+
+func set_generated_metadata(path: String, body_hash: String, base_script_path: String) -> void:
+	generated_script_path = path
+	generated_script_body_hash = body_hash
+	generated_base_script_path = base_script_path
+
+
+func clear_generated_metadata() -> void:
+	generated_script_path = ""
+	generated_script_body_hash = ""
+	generated_base_script_path = ""
 
 
 func initialize():
